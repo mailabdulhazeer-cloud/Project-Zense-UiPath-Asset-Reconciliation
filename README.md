@@ -20,6 +20,46 @@ Hospital asset records in Oracle SCM needed RFID tag values reconciled from a ph
 ## Result
 9,620 Oracle SCM asset records reconciled in one automated run, with a full match/unmatched breakdown for audit.
 
+## Prerequisites
+Derived from `project.json` in this repo:
+- UiPath Studio 23.10.0.0 (project `studioVersion`), Windows target framework
+- UiPath.Excel.Activities [2.24.3]
+- UiPath.System.Activities [24.10.1]
+- Microsoft Excel (desktop) — the workflow uses Excel Application Scope
+- Python 3 + `openpyxl` — only to generate the synthetic sample data
+
+## Project Flow
+```mermaid
+flowchart TD
+    A[Verify input files exist] -->|missing| B[File picker fallback]
+    A --> C[Read source workbook]
+    B --> C
+    C --> D[Build serial-to-RFID dictionary]
+    C --> E[Build asset-number-to-RFID dictionary]
+    D --> F[Read target workbook]
+    E --> F
+    F --> G{Serial match?}
+    G -->|yes| H[Assign RFID]
+    G -->|no| I{Asset number match?}
+    I -->|yes| H
+    I -->|no| J[Flag Not Assigned]
+    H --> K[Batch write output column]
+    J --> K
+    K --> L[Save workbook + log summary]
+```
+
+## Run with synthetic sample data
+1. Clone this repo.
+2. Generate sample data: `pip install openpyxl`, then `python tools/generate_sample_data.py`. This creates `data/sample/source_assets.xlsx` and `data/sample/target_erp_import.xlsx` (20 synthetic rows).
+3. Open `project.json` in UiPath Studio and restore packages.
+4. Run `Main.xaml`. Default inputs are the two sample paths above; if a file is missing, the workflow prompts you to browse.
+5. Check the output log and the target workbook's Technical Name column.
+
+Sample structure: source sheet `Source` with headers in row 1 (RFID Tag, Serial Number, Asset Number); target sheet `Assets` with headers in row 5 (Technical Name, ASSET_NUMBER, SERIAL_NUMBER) and data from row 6. In production the target is a macro-enabled ERP import template; the sample is a plain .xlsx with the same structure.
+
+## Expected Output
+For the 20-row synthetic sample, the log summary reports: Step 1 (Serial Number Matches): 8 · Step 2 (Asset Number Fallback Matches): 5 · Total Assigned: 13 · Step 3 ('Not Assigned' Filled): 7. Assigned rows show their synthetic RFID value in Technical Name; the remaining 7 show `Not Assigned` for human review.
+
 ## About me
 RPA & AI Automation Engineer based in Sharjah, available immediately for onsite roles in Dubai/Sharjah/Abu Dhabi. UiPath Academic Alliance certified (Advanced RPA Design & Development, AI-Powered Automation).
 LinkedIn: https://www.linkedin.com/in/abdul-hazeer-rpa
