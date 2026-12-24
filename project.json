@@ -1,7 +1,7 @@
 {
   "name": "Project_Zense_Oracle_Asset_Reconciliation",
   "projectId": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
-  "description": "Automated 3-Step Excel Asset Reconciliation & RFID Tag Mapping Bot for Oracle SCM Integration (Project Zense)",
+  "description": "3-step RFID merge: Step 1 Serial Number match, Step 2 Asset Number fallback, Step 3 Not Assigned fill. Updates the Technical Name column in the target import workbook.",
   "main": "Main.xaml",
   "dependencies": {
     "UiPath.Excel.Activities": "[2.23.4]",
