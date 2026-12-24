@@ -22,9 +22,9 @@ Hospital asset records in Oracle SCM needed RFID tag values reconciled from a ph
 
 ## Prerequisites
 Derived from `project.json` in this repo:
-- UiPath Studio 23.10.0.0 (project `studioVersion`), Windows target framework
-- UiPath.Excel.Activities [2.24.3]
-- UiPath.System.Activities [24.10.1]
+- UiPath Studio 24.10.1.0 (project `studioVersion`), Windows target framework
+- UiPath.Excel.Activities [2.23.4]
+- UiPath.System.Activities [24.10.3]
 - Microsoft Excel (desktop) — the workflow uses Excel Application Scope
 - Python 3 + `openpyxl` — only to generate the synthetic sample data
 
