@@ -50,10 +50,25 @@ flowchart TD
 
 ## Run with synthetic sample data
 1. Clone this repo.
-2. Generate sample data: `pip install openpyxl`, then `python tools/generate_sample_data.py`. This creates `data/sample/source_assets.xlsx` and `data/sample/target_erp_import.xlsx` (20 synthetic rows).
+2. Sample data is committed under `data/sample/` (20 synthetic rows). To regenerate it: `pip install openpyxl`, then `python tools/generate_sample_data.py`.
 3. Open `project.json` in UiPath Studio and restore packages.
 4. Run `Main.xaml`. Default inputs are the two sample paths above; if a file is missing, the workflow prompts you to browse.
 5. Check the output log and the target workbook's Technical Name column.
+
+### Verify Output
+
+Run the automated check against the synthetic sample:
+
+```bash
+python tests/verify_sample_output.py
+```
+
+Expected pass output:
+
+```text
+Rows checked: 20 | Assigned: 13 (expected 13) | Not Assigned: 7 (expected 7)
+PASS: all 20 rows match expected synthetic output
+```
 
 Sample structure: source sheet `Source` with headers in row 1 (RFID Tag, Serial Number, Asset Number); target sheet `Assets` with headers in row 5 (Technical Name, ASSET_NUMBER, SERIAL_NUMBER) and data from row 6. In production the target is a macro-enabled ERP import template; the sample is a plain .xlsx with the same structure.
 
