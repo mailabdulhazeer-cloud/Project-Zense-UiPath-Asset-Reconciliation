@@ -3,8 +3,15 @@
 *.xlsm
 *.xls
 .local/
+.objects/
+.entities/
 .settings/
 .tmh/
 .screenshots/
 *.nupkg
 Output/
+data/raw/
+data/real/
+*.log
+!data/sample/source_assets.xlsx
+!data/sample/target_erp_import.xlsx
