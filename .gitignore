@@ -1,14 +1,10 @@
-# Exclude hospital production Excel workbooks for data security
+# Exclude Excel workbooks (production data / generated samples)
 *.xlsx
 *.xlsm
 *.xls
-
-# Exclude UiPath local cache and temporary files
 .local/
 .settings/
 .tmh/
-.objects/
 .screenshots/
-~*
-*.bak
 *.nupkg
+Output/
